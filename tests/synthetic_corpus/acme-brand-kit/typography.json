@@ -1,0 +1,14 @@
+{
+  "headline": {
+    "family": "Acme Display",
+    "weight": "Bold"
+  },
+  "body_print": {
+    "family": "Acme Serif",
+    "weight": "Regular"
+  },
+  "body_digital": {
+    "family": "Arial",
+    "weight": "Regular"
+  }
+}

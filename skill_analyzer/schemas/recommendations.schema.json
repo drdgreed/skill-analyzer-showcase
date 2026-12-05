@@ -1,0 +1,224 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Recommendations",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "skill_name",
+  "decision",
+  "recommendations"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1"
+  },
+  "skill_name": {
+   "type": "string"
+  },
+  "decision": {
+   "enum": [
+    "keep",
+    "trim",
+    "restructure",
+    "split",
+    "merge",
+    "retire"
+   ]
+  },
+  "decision_reason": {
+   "type": "string"
+  },
+  "recommendations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "target",
+     "rationale",
+     "evidence_refs",
+     "risk",
+     "required_tests",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^REC-[0-9]{3}$"
+     },
+     "type": {
+      "enum": [
+       "trim",
+       "restructure",
+       "move_to_reference",
+       "bundle_script",
+       "sharpen_description",
+       "explain_why",
+       "fix_reference",
+       "fix_claim",
+       "split",
+       "merge",
+       "retire",
+       "add_section",
+       "change_setting",
+       "add_evals",
+       "add_control",
+       "review",
+       "model_tier"
+      ]
+     },
+     "target": {
+      "type": "object",
+      "required": [
+       "file"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "lines": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "maxItems": 2
+       }
+      }
+     },
+     "rationale": {
+      "type": "string"
+     },
+     "evidence_refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "expected_cost_delta": {
+      "type": "object",
+      "properties": {
+       "static_tokens": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "runtime_tokens": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "basis": {
+        "enum": [
+         "estimate",
+         "measured"
+        ]
+       }
+      }
+     },
+     "risk": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "required_tests": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "diff": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "proposed",
+       "verified",
+       "failed",
+       "accepted",
+       "edited",
+       "rejected"
+      ]
+     },
+     "human_note": {
+      "type": "string"
+     },
+     "rubric": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "impact": {
+      "type": "object",
+      "properties": {
+       "band": {
+        "type": "string"
+       },
+       "label": {
+        "enum": [
+         "M",
+         "D",
+         "E",
+         "N",
+         "M-local"
+        ]
+       },
+       "assumption": {
+        "type": "string"
+       },
+       "confidence": {
+        "enum": [
+         "high",
+         "medium",
+         "low",
+         "n/a"
+        ]
+       }
+      }
+     },
+     "effort": {
+      "type": "object"
+     },
+     "rank_value": {
+      "type": "number"
+     },
+     "priority": {
+      "type": "integer"
+     },
+     "selected": {
+      "type": "boolean"
+     },
+     "class": {
+      "enum": [
+       "preserving",
+       "improving",
+       "manual"
+      ]
+     },
+     "improvement_status": {
+      "type": "string"
+     },
+     "measured": {
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "ranked_by": {
+   "type": "string"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Functional Profile",
+  "type": "object",
+  "required": ["schema_version", "skill_name", "purpose", "triggers", "inputs", "outputs", "workflow_steps", "behavioral_contract"],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["file", "lines", "quote"],
+      "properties": {
+        "file": {"type": "string"},
+        "lines": {"type": "array", "items": {"type": "integer"}, "minItems": 1, "maxItems": 2},
+        "quote": {"type": "string"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["text", "evidence"],
+      "properties": {
+        "text": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}, "minItems": 1},
+        "confidence": {"enum": ["high", "low"]}
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "1"},
+    "skill_name": {"type": "string"},
+    "purpose": {"$ref": "#/$defs/claim"},
+    "triggers": {
+      "type": "array",
+      "items": {"allOf": [{"$ref": "#/$defs/claim"}, {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["include", "exclude"]}}}]}
+    },
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "outputs": {
+      "type": "array",
+      "items": {"allOf": [{"$ref": "#/$defs/claim"}, {"type": "object", "properties": {"limits": {"type": "string"}}}]}
+    },
+    "workflow_steps": {
+      "type": "array",
+      "items": {"allOf": [{"$ref": "#/$defs/claim"}, {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["deterministic", "judgment"]}}}]}
+    },
+    "scripts": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "tools_used": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/claim"}, {"type": "object", "properties": {"condition": {"type": "string"}}}]}},
+    "connectors": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/claim"}, {"type": "object", "properties": {"condition": {"type": "string"}, "access": {"enum": ["read", "write", "read_write", "unknown"]}}}]}},
+    "overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["other_skill", "relation", "confidence", "evidence"],
+        "properties": {
+          "other_skill": {"type": "string"},
+          "relation": {"enum": ["competes", "duplicates", "depends_on", "none"]},
+          "confidence": {"enum": ["high", "medium", "low"]},
+          "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+        }
+      }
+    },
+    "design_intents": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "staleness_risks": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "inconsistencies": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "behavioral_contract": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/claim"},
+          {"type": "object", "required": ["id", "testable"], "properties": {"id": {"type": "string", "pattern": "^BC-[0-9]{3}$"}, "testable": {"type": "boolean"}}}
+        ]
+      }
+    }
+  }
+}

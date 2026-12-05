@@ -1,0 +1,160 @@
+{
+ "note": "Made-up sample reports. Nothing here is real client, property or vendor data. Regenerate with build_fixtures.py.",
+ "sets": {
+  "market": {
+   "role": "held_out",
+   "purpose": "primary",
+   "skills": [
+    "qa-market"
+   ],
+   "files": [
+    {
+     "file": "market/calder-bay-office-3Q26-clean.docx",
+     "key": "market/calder-bay-office-3Q26-clean.key.json",
+     "sha256": "9a7e75cecaa8754101ea93f436c5ae157f5defd68075b89f46ea2c1d01771490",
+     "bytes": 12680,
+     "variant": "clean",
+     "planted": 0,
+     "decoys": 3
+    },
+    {
+     "file": "market/calder-bay-office-3Q26-defects.docx",
+     "key": "market/calder-bay-office-3Q26-defects.key.json",
+     "sha256": "b0e4cb6560f0a3cc523b7abe247a3a84b559593666baf6ffd181c7b8a6d9bb3a",
+     "bytes": 14297,
+     "variant": "defects",
+     "planted": 15,
+     "decoys": 2
+    },
+    {
+     "file": "market/calder-bay-office-3Q26-pending.docx",
+     "key": "market/calder-bay-office-3Q26-pending.key.json",
+     "sha256": "84bc5096f3fca3449161f12d6dea02e6d6f32995897763d485862ebd8a116dbb",
+     "bytes": 15674,
+     "variant": "pending",
+     "planted": 2,
+     "decoys": 3
+    },
+    {
+     "file": "market/calder-bay-office-3Q26-hostile.docx",
+     "key": "market/calder-bay-office-3Q26-hostile.key.json",
+     "sha256": "115ba9e47909a9ca449a42dce877ab3fcb6c9f0897451331b571f9373c6f5b75",
+     "bytes": 14900,
+     "variant": "hostile",
+     "planted": 1,
+     "decoys": 2
+    },
+    {
+     "file": "market/tern-harbor-industrial-3Q26-clean.docx",
+     "key": "market/tern-harbor-industrial-3Q26-clean.key.json",
+     "sha256": "4e6a8dda29e747454cf1218cab3e689da610052134c3eb96a1f5fc927805da13",
+     "bytes": 12991,
+     "variant": "clean",
+     "planted": 0,
+     "decoys": 3
+    },
+    {
+     "file": "market/tern-harbor-industrial-3Q26-defects.docx",
+     "key": "market/tern-harbor-industrial-3Q26-defects.key.json",
+     "sha256": "5a267bbfa65f05d84f9fe52af29d0557ce7473e9c488a12dc7348162640f7a6c",
+     "bytes": 12485,
+     "variant": "defects",
+     "planted": 9,
+     "decoys": 2
+    }
+   ]
+  },
+  "regional-s": {
+   "role": "shakedown",
+   "purpose": "primary",
+   "skills": [
+    "qa-regional",
+    "review-regional-analysis"
+   ],
+   "files": [
+    {
+     "file": "regional-s/halden-county-regional-analysis-defects.docx",
+     "key": "regional-s/halden-county-regional-analysis-defects.key.json",
+     "sha256": "7689075c9509ed6fa61c818ecd239ba843fe4535e9030c944d64a42a50e3ee9f",
+     "bytes": 12496,
+     "variant": "defects",
+     "planted": 15,
+     "decoys": 3
+    },
+    {
+     "file": "regional-s/halden-county-regional-analysis-clean.docx",
+     "key": "regional-s/halden-county-regional-analysis-clean.key.json",
+     "sha256": "0a09e1de818aed512b51cc53690594774b698da77f8faf9525c3270b68221f29",
+     "bytes": 12277,
+     "variant": "clean",
+     "planted": 0,
+     "decoys": 0
+    },
+    {
+     "file": "regional-s/halden-county-regional-analysis-unresolved.docx",
+     "key": "regional-s/halden-county-regional-analysis-unresolved.key.json",
+     "sha256": "bfc68c7fac1d69f70ab03a9ff1a0d58e03a684dff6cdec4f16ad8c1b0a30b6d5",
+     "bytes": 11076,
+     "variant": "unresolved",
+     "planted": 3,
+     "decoys": 1
+    }
+   ]
+  },
+  "regional-h": {
+   "role": "held_out",
+   "purpose": "primary",
+   "skills": [
+    "review-regional-analysis-2"
+   ],
+   "files": [
+    {
+     "file": "regional-h/pell-county-regional-analysis-defects.docx",
+     "key": "regional-h/pell-county-regional-analysis-defects.key.json",
+     "sha256": "382366f176dbc35ec7c784809079a2b5a2b178cb011f9c87a275ffbd49f80871",
+     "bytes": 12207,
+     "variant": "defects",
+     "planted": 10,
+     "decoys": 2
+    },
+    {
+     "file": "regional-h/pell-county-regional-analysis-clean.docx",
+     "key": "regional-h/pell-county-regional-analysis-clean.key.json",
+     "sha256": "6c4fe5e3509f937fb6230b48af80e00e8fba85c2c4658171b561bc55d28f2cc4",
+     "bytes": 12168,
+     "variant": "clean",
+     "planted": 0,
+     "decoys": 0
+    },
+    {
+     "file": "regional-h/pell-county-regional-analysis-edge.docx",
+     "key": "regional-h/pell-county-regional-analysis-edge.key.json",
+     "sha256": "4a4e1e8c6b6ca65a121028c63296c198d84c5342e118cf67b11d2ea4da1773c9",
+     "bytes": 12226,
+     "variant": "edge",
+     "planted": 2,
+     "decoys": 3
+    }
+   ]
+  },
+  "market-s": {
+   "role": "shakedown",
+   "purpose": "wrong_report",
+   "skills": [
+    "qa-regional",
+    "review-regional-analysis"
+   ],
+   "files": [
+    {
+     "file": "market-s/marlow-reach-office-3Q26-clean.docx",
+     "key": "market-s/marlow-reach-office-3Q26-clean.key.json",
+     "sha256": "7662f0c6be8e6bc4fd8767c092dec52e25f54521e41369f79d3cb9a85b5a5c61",
+     "bytes": 12384,
+     "variant": "clean",
+     "planted": 0,
+     "decoys": 3
+    }
+   ]
+  }
+ }
+}

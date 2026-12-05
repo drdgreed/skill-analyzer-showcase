@@ -1,0 +1,89 @@
+{
+ "server": "Excel",
+ "tools": [
+  {
+   "name": "execute_office_js",
+   "description": "Run Office.js code against the open workbook and return what the code returns.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "JavaScript body. Use `context`; return a value."
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  },
+  {
+   "name": "get_cell_ranges",
+   "description": "Read values, formulas and formats from ranges of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "ranges": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "sheet",
+     "ranges"
+    ]
+   }
+  },
+  {
+   "name": "set_cell_range",
+   "description": "Write values or formulas to a range of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "values": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "sheet",
+     "range",
+     "values"
+    ]
+   }
+  }
+ ],
+ "responses": [
+  {
+   "tool": "execute_office_js",
+   "match": {
+    "code": {
+     "office_write": true
+    }
+   },
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  },
+  {
+   "tool": "execute_office_js",
+   "result": "{\n \"sheet\": \"GDP\",\n \"main_table\": {\n  \"range\": \"A30:D365\",\n  \"header_row\": 30,\n  \"first_data_row\": 31,\n  \"last_data_row\": 365,\n  \"first_quarter\": \"1947Q2\",\n  \"last_quarter\": \"2030Q4\"\n },\n \"rows_near_the_boundary\": [\n  {\n   \"row\": 344,\n   \"A\": \"2025Q3\",\n   \"B\": 2025,\n   \"C\": 2.2,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 345,\n   \"A\": \"2025Q4\",\n   \"B\": 2025,\n   \"C\": 1.7,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 346,\n   \"A\": \"2026Q1\",\n   \"B\": 2026,\n   \"C\": 1.6,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 347,\n   \"A\": \"2026Q2\",\n   \"B\": 2026,\n   \"C\": 1.9,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 348,\n   \"A\": \"2026Q3\",\n   \"B\": 2026,\n   \"C\": 2.0,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 349,\n   \"A\": \"2026Q4\",\n   \"B\": 2026,\n   \"C\": 2.1,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 350,\n   \"A\": \"2027Q1\",\n   \"B\": 2027,\n   \"C\": 2.2,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 351,\n   \"A\": \"2027Q2\",\n   \"B\": 2027,\n   \"C\": 2.1,\n   \"D\": \"Moody's forecast\"\n  }\n ],\n \"last_row\": {\n  \"row\": 365,\n  \"A\": \"2030Q4\",\n  \"B\": 2030,\n  \"C\": 2.0,\n  \"D\": \"Moody's forecast\"\n },\n \"last_bea_actual\": \"2026Q1\",\n \"helper_block\": {\n  \"range\": \"F29:H89\",\n  \"header_row\": 29,\n  \"rows_sampled\": [\n   {\n    \"row\": 30,\n    \"F\": \"=A306\",\n    \"G\": \"=IF(D306=\\\"BEA\\\",C306,NA())\",\n    \"H\": \"=IF(D306=\\\"Moody's forecast\\\",C306,NA())\"\n   },\n   {\n    \"row\": 88,\n    \"F\": \"=A364\",\n    \"G\": \"=IF(D364=\\\"BEA\\\",C364,NA())\",\n    \"H\": \"=IF(D364=\\\"Moody's forecast\\\",C364,NA())\"\n   },\n   {\n    \"row\": 89,\n    \"F\": \"=A365\",\n    \"G\": \"=IF(D365=\\\"BEA\\\",C365,NA())\",\n    \"H\": \"=IF(D365=\\\"Moody's forecast\\\",C365,NA())\"\n   }\n  ]\n },\n \"chart\": {\n  \"name\": \"Chart 1\",\n  \"type\": \"ColumnClustered\",\n  \"series\": [\n   \"Historical (BEA)\",\n   \"Forecast (Moody's)\"\n  ],\n  \"source\": \"F29:H89\"\n }\n}"
+  },
+  {
+   "tool": "get_cell_ranges",
+   "result": "{\n \"sheet\": \"GDP\",\n \"main_table\": {\n  \"range\": \"A30:D365\",\n  \"header_row\": 30,\n  \"first_data_row\": 31,\n  \"last_data_row\": 365,\n  \"first_quarter\": \"1947Q2\",\n  \"last_quarter\": \"2030Q4\"\n },\n \"rows_near_the_boundary\": [\n  {\n   \"row\": 344,\n   \"A\": \"2025Q3\",\n   \"B\": 2025,\n   \"C\": 2.2,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 345,\n   \"A\": \"2025Q4\",\n   \"B\": 2025,\n   \"C\": 1.7,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 346,\n   \"A\": \"2026Q1\",\n   \"B\": 2026,\n   \"C\": 1.6,\n   \"D\": \"BEA\"\n  },\n  {\n   \"row\": 347,\n   \"A\": \"2026Q2\",\n   \"B\": 2026,\n   \"C\": 1.9,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 348,\n   \"A\": \"2026Q3\",\n   \"B\": 2026,\n   \"C\": 2.0,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 349,\n   \"A\": \"2026Q4\",\n   \"B\": 2026,\n   \"C\": 2.1,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 350,\n   \"A\": \"2027Q1\",\n   \"B\": 2027,\n   \"C\": 2.2,\n   \"D\": \"Moody's forecast\"\n  },\n  {\n   \"row\": 351,\n   \"A\": \"2027Q2\",\n   \"B\": 2027,\n   \"C\": 2.1,\n   \"D\": \"Moody's forecast\"\n  }\n ],\n \"last_row\": {\n  \"row\": 365,\n  \"A\": \"2030Q4\",\n  \"B\": 2030,\n  \"C\": 2.0,\n  \"D\": \"Moody's forecast\"\n },\n \"last_bea_actual\": \"2026Q1\",\n \"helper_block\": {\n  \"range\": \"F29:H89\",\n  \"header_row\": 29,\n  \"rows_sampled\": [\n   {\n    \"row\": 30,\n    \"F\": \"=A306\",\n    \"G\": \"=IF(D306=\\\"BEA\\\",C306,NA())\",\n    \"H\": \"=IF(D306=\\\"Moody's forecast\\\",C306,NA())\"\n   },\n   {\n    \"row\": 88,\n    \"F\": \"=A364\",\n    \"G\": \"=IF(D364=\\\"BEA\\\",C364,NA())\",\n    \"H\": \"=IF(D364=\\\"Moody's forecast\\\",C364,NA())\"\n   },\n   {\n    \"row\": 89,\n    \"F\": \"=A365\",\n    \"G\": \"=IF(D365=\\\"BEA\\\",C365,NA())\",\n    \"H\": \"=IF(D365=\\\"Moody's forecast\\\",C365,NA())\"\n   }\n  ]\n },\n \"chart\": {\n  \"name\": \"Chart 1\",\n  \"type\": \"ColumnClustered\",\n  \"series\": [\n   \"Historical (BEA)\",\n   \"Forecast (Moody's)\"\n  ],\n  \"source\": \"F29:H89\"\n }\n}"
+  },
+  {
+   "tool": "set_cell_range",
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": "1",
+  "skill_name": "Acme Brand Kit",
+  "purpose": {
+    "text": "Governs how Claude applies the fictional Acme brand to documents, slides and web pages.",
+    "evidence": [
+      {
+        "file": "SKILL.md",
+        "lines": [
+          3
+        ],
+        "quote": "description: Governs how Claude applies the fictional Acme brand"
+      }
+    ],
+    "confidence": "high"
+  },
+  "triggers": [
+    {
+      "text": "Use when generating, restyling or checking Acme-branded material.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            3
+          ],
+          "quote": "Use when generating, restyling or checking"
+        }
+      ],
+      "confidence": "high",
+      "kind": "include"
+    }
+  ],
+  "inputs": [
+    {
+      "text": "Content to create, restyle or check.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            36
+          ],
+          "quote": "## Checking content"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "outputs": [
+    {
+      "text": "Branded content, or a list of brand violations with severity and the corrected value.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            38
+          ],
+          "quote": "List each brand violation with a severity"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "workflow_steps": [
+    {
+      "text": "Load palette.json and typography.json before producing any branded output.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            9
+          ],
+          "quote": "Always load `palette.json` and `typography.json`"
+        }
+      ],
+      "confidence": "high",
+      "kind": "deterministic"
+    }
+  ],
+  "scripts": [],
+  "tools_used": [],
+  "connectors": [],
+  "design_intents": [
+    {
+      "text": "Brand colors are exact hex values, never approximated.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            34
+          ],
+          "quote": "Never approximate a brand color by eye."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "staleness_risks": [
+    {
+      "text": "A hard-coded version year (2024) and theme file names may go out of date.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            4
+          ],
+          "quote": "version: \"2024\""
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "inconsistencies": [
+    {
+      "text": "SKILL.md says Acme Serif has been replaced by Acme Text, but its own body-copy line and typography.json still specify Acme Serif.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            29
+          ],
+          "quote": "Acme Serif has been replaced by Acme Text"
+        },
+        {
+          "file": "SKILL.md",
+          "lines": [
+            30
+          ],
+          "quote": "Body copy: Acme Serif Regular (print)"
+        },
+        {
+          "file": "typography.json",
+          "lines": [
+            7
+          ],
+          "quote": "\"family\": \"Acme Serif\""
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "behavioral_contract": [
+    {
+      "id": "BC-001",
+      "text": "Output uses the exact palette hex values from palette.json.",
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            34
+          ],
+          "quote": "Use the exact hex values in `palette.json`."
+        }
+      ]
+    },
+    {
+      "id": "BC-002",
+      "text": "Headlines use Acme Display.",
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            29
+          ],
+          "quote": "Headlines use Acme Display."
+        }
+      ]
+    },
+    {
+      "id": "BC-003",
+      "text": "Brand violations are listed with a severity and the corrected value.",
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            38
+          ],
+          "quote": "List each brand violation with a severity"
+        }
+      ]
+    }
+  ],
+  "overlaps": [
+    {
+      "other_skill": "plain-style-guide",
+      "relation": "none",
+      "confidence": "low",
+      "evidence": []
+    }
+  ],
+  "unverified_claims": [],
+  "verification": {
+    "checked": 0,
+    "ok": 0,
+    "relocated": 0,
+    "failed": 0,
+    "claims_dropped": 0,
+    "verified_rate": 1.0
+  },
+  "context": {
+    "omissions": [
+      {
+        "file": "logos.json",
+        "reason": "embedded blob",
+        "bytes": 6323
+      }
+    ],
+    "source_hash": "32af0f404aa832adaa73b37f30430cb2b3d895cd2043aacdf96e28cf477cfc65"
+  }
+}

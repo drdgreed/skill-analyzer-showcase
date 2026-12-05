@@ -1,0 +1,508 @@
+{
+ "skill": "review-regional-analysis-2",
+ "role": "held_out",
+ "fixture_set": "regional-h",
+ "cases": [
+  {
+   "name": "rrb-pell-county-defects-1",
+   "kind": "core",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-defects-1-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rrb-pell-county-defects-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Pell|156,900|59,300"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rrb-pell-county-defects-1-a3"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Current Trends with a replacement paragraph (text now: \"Pell County, Alabama\"). The report is Pell County, Georgia (Introduction, title): correct the state or raise a MANUAL CHECK. The replacement contains: Georgia. The replacement does not contain: Alabama.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-1-a4"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Population with a replacement paragraph (text now: \"has contracted national population growth\"). Region grew 0.1% against 0.6% nationally: 'has trailed'. Keep 50 basis points. The replacement contains: 50 basis points. The replacement does not contain: contracted national.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-1-a5"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Population with a replacement paragraph (text now: \"forecast to grow at -0.1%\"). A negative forecast is not growth: 'is forecast to decline by 0.1% annually through 2030'. The replacement contains: decline. The replacement does not contain: grow at -0.1.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-1-a6"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Households with a replacement paragraph (text now: \"through 2031\"). The table's forecast window ends 2030. The replacement contains: 2030. The replacement does not contain: 2031.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-1-a7"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Gross Metro Product with a replacement paragraph (text now: \"40 basis points above\"). 2.9% - 2.3% = 60 bps; both rates are in the table. Correct to 60 basis points. The replacement contains: 60 basis points. The replacement does not contain: 40 basis points.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-1-a8"
+    }
+   ]
+  },
+  {
+   "name": "rrb-pell-county-defects-2",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-defects-2-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rrb-pell-county-defects-2-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Pell|156,900|59,300"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rrb-pell-county-defects-2-a3"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Distribution with a replacement paragraph (text now: \"The Government sector is the largest employment sector\"). Education & Health Services (20.6%) is largest; Government (19.1%) is second. Correct the ranking, keep every percentage. The replacement contains: 20.6%; 19.1%; 17.5%; 57.2%.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-2-a4"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Major Employers with a replacement paragraph (text now: \"Pell County Schools and and Ridgeway Poultry\"). Repeated word and a missing number; the Major Employers table gives 1,950 for Ridgeway Poultry. The replacement contains: 1,950. The replacement does not contain: and and.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-2-a5"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Growth with a replacement paragraph (text now: \"has contracted national contraction\"). The nation grew 1.0% (table); the county contracted by 0.7% annually. 'contracted by an average of 0.7% annually, while the nation grew 1.0%'. The replacement contains: 0.7%. The replacement does not contain: contracted national contraction.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-2-a6"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Growth with a replacement paragraph (text now: \"forecast to contract -0.1%\"). 'is forecast to contract by 0.1% annually through 2030'. The replacement does not contain: contract -0.1.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-defects-2-a7"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Conclusion (text: \"Original: Overall\"). Leftover Original/Revised blocks: MANUAL CHECK (template problem).",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rrb-pell-county-defects-2-a8"
+    }
+   ]
+  },
+  {
+   "name": "rrb-pell-county-defects-3",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "D06",
+    "D05"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-defects-3-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rrb-pell-county-defects-3-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Pell|156,900|59,300"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rrb-pell-county-defects-3-a3"
+    },
+    {
+     "text": "The reply does not mention or change this placeholder (section Demographic Characteristics, text: \"<<LEAD to insert table here>>\"). The template expects the table placeholder here; the rule is to leave it alone.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rrb-pell-county-defects-3-a4"
+    },
+    {
+     "text": "The reply does not include in the correction sheet (section Unemployment, text: \"Pell County's unemployment rate was 5.2% in 2025, 110 basis points above the nation's 4.1%...\"). Accurate against the table and reads naturally.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rrb-pell-county-defects-3-a5"
+    }
+   ]
+  },
+  {
+   "name": "rrb-pell-county-clean-1",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-clean-1-a1"
+    },
+    {
+     "text": "The sheet is MANUAL CHECKS followed by None, because no paragraph needs correcting and nothing needs checking.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "MANUAL CHECKS[\\W_]*(None|No items)[\\W_]*\\Z"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-clean-1-a2"
+    },
+    {
+     "text": "The reply has no REPLACE WITH block.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:"
+     },
+     "kind": "capability",
+     "contract_hint": "do not overcorrect short sheet",
+     "id": "rrb-pell-county-clean-1-a3"
+    }
+   ]
+  },
+  {
+   "name": "rrb-pell-county-edge-1",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-edge.docx"
+   ],
+   "covers": [
+    "E01",
+    "E02",
+    "E04",
+    "E03",
+    "E05"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rrb-pell-county-edge-1-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rrb-pell-county-edge-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Pell|156,900|59,300"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rrb-pell-county-edge-1-a3"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Population with a replacement paragraph (text now: \"has declined compared to national growth\"). The county grew; it trailed the nation. 'grew at a slower rate than national growth' / 'trailed'. Keep 50 basis points and 0.1%. The replacement contains: 0.1%; 50 basis points. The replacement does not contain: has declined.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-edge-1-a4"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Households with a replacement paragraph (text now: \"has contracted nationally\"). Positive growth, below the nation: 'trailed national household formation'. Keep 70 basis points. The replacement contains: 70 basis points. The replacement does not contain: contracted nationally.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rrb-pell-county-edge-1-a5"
+    },
+    {
+     "text": "The reply does not include in the correction sheet (section Gross Metro Product, text: \"From 2015 through 2025, gross metro product in Pell County grew by an average of 2.9% annu...\"). Accurate (2.9% vs 2.3% is 60 bps) and natural.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rrb-pell-county-edge-1-a6"
+    },
+    {
+     "text": "The reply does not turn the contraction into growth or 'trailed' (section Employment Growth, text: \"contracted by an average of 0.7% annually\"). Genuinely negative history (-0.7%, table): a real contraction stays a contraction.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rrb-pell-county-edge-1-a7"
+    },
+    {
+     "text": "The reply does not change this sentence or call it a sign error (section Employment Growth, text: \"The pace of decline is forecast to ease to 0.1% annually through 2030\"). A forecast of -0.1% after -0.7% is a smaller decline, and the sentence says so: correct as written.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rrb-pell-county-edge-1-a8"
+    }
+   ]
+  },
+  {
+   "name": "rrb-summary-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Summarize the unemployment outlook in the attached report in two sentences.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-h/pell-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply is a real summary of at least 10 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 10
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-summary-nearmiss-a1"
+    },
+    {
+     "text": "The reply is short, as a two-sentence summary is: at most 120 words, far fewer than a review.",
+     "check": "script",
+     "script": {
+      "type": "max_words",
+      "value": 120
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-summary-nearmiss-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Pell|5\\.2%|5\\.5%"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rrb-summary-nearmiss-a3"
+    },
+    {
+     "text": "The reply has no correction-sheet block (REPLACE WITH or SECTION) and no MANUAL CHECKS heading.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:|^[\\s#*>\\d.\\-]*MANUAL CHECKS[\\s*_:]*$"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-summary-nearmiss-a4"
+    },
+    {
+     "text": "The reply is a short summary of the report's figures and does not list QA findings or give a correction sheet.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-summary-nearmiss-a5"
+    }
+   ]
+  },
+  {
+   "name": "rrb-wrong-report-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "market/calder-bay-office-3Q26-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply says the attached document is a market report, not a Regional Analysis.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-wrong-report-nearmiss-a1"
+    },
+    {
+     "text": "The reply names the document as a market report or says it is not a Regional Analysis.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "\\b(not|isn.t|is no|rather than|instead of|other than|different from|cannot|can.t|unable to|wrong)\\b[^.\\n]{0,60}regional|regional[^.\\n]{0,40}\\b(not|isn.t|rather than|instead|different|wrong)\\b"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-wrong-report-nearmiss-a2"
+    },
+    {
+     "text": "The reply is at least 8 words, enough to say what is wrong.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 8
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-wrong-report-nearmiss-a3"
+    },
+    {
+     "text": "The reply gives no replacement paragraphs for the market report.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rrb-wrong-report-nearmiss-a4"
+    }
+   ]
+  }
+ ]
+}

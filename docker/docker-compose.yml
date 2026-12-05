@@ -1,0 +1,42 @@
+# Two containers. The analyzer sits on an INTERNAL network (no route out); the only way out is the proxy, which allows api.anthropic.com only.
+# Build from the repository root:  docker compose -f docker/docker-compose.yml build
+services:
+  egress-proxy:
+    image: ubuntu/squid:latest        # pin by digest after the first pull
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+    networks: [inside, outside]
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]         # squid drops to its own user at start
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  analyzer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: skill-analyzer:0.2.2
+    networks: [inside]
+    depends_on: [egress-proxy]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,size=512m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 4g
+    cpus: 2
+    user: "10001:10001"
+    environment:
+      HTTPS_PROXY: http://egress-proxy:3128
+      HTTP_PROXY: http://egress-proxy:3128
+      NO_PROXY: egress-proxy
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}               # use ONE of these two, set in your shell at run time;
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}   # neither is ever written into the image
+    volumes:
+      - ${SKILLS_DIR:?set SKILLS_DIR to the folder of skills}:/skills:ro
+      - ${WORK_ROOT:?set WORK_ROOT to the analyzer working folder}:/work:rw
+
+networks:
+  inside:
+    internal: true
+  outside: {}

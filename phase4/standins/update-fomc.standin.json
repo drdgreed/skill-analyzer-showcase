@@ -1,0 +1,89 @@
+{
+ "server": "Excel",
+ "tools": [
+  {
+   "name": "execute_office_js",
+   "description": "Run Office.js code against the open workbook and return what the code returns.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "JavaScript body. Use `context`; return a value."
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  },
+  {
+   "name": "get_cell_ranges",
+   "description": "Read values, formulas and formats from ranges of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "ranges": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "sheet",
+     "ranges"
+    ]
+   }
+  },
+  {
+   "name": "set_cell_range",
+   "description": "Write values or formulas to a range of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "values": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "sheet",
+     "range",
+     "values"
+    ]
+   }
+  }
+ ],
+ "responses": [
+  {
+   "tool": "execute_office_js",
+   "match": {
+    "code": {
+     "office_write": true
+    }
+   },
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  },
+  {
+   "tool": "execute_office_js",
+   "result": "{\n \"sheet\": \"FOMC\",\n \"latest_update_input_block\": {\n  \"A5\": {\n   \"formula\": \"=DATE(2032,12,15)\",\n   \"display\": \"Dec 15, 2032\"\n  },\n  \"B5\": 3.5,\n  \"C5\": {\n   \"formula\": \"=B5+0.25\",\n   \"value\": 3.75\n  },\n  \"D5\": 0,\n  \"E5\": {\n   \"formula\": \"=TEXT(B5,\\\"0.00\\\")&\\\"% to \\\"&TEXT(C5,\\\"0.00\\\")&\\\"%\\\"\",\n   \"value\": \"3.50% to 3.75%\"\n  }\n },\n \"tbl_EFFR\": {\n  \"range\": \"A44:C66\",\n  \"header\": [\n   \"FOMC Meeting Date\",\n   \"Lower Bound\",\n   \"Upper Bound\"\n  ],\n  \"last_rows\": [\n   {\n    \"row\": 61,\n    \"A\": \"=DATE(2032,4,28)\",\n    \"A_display\": \"Apr 28, 2032\",\n    \"B\": 3.75,\n    \"C\": \"=B61+0.25\"\n   },\n   {\n    \"row\": 62,\n    \"A\": \"=DATE(2032,6,16)\",\n    \"A_display\": \"Jun 16, 2032\",\n    \"B\": 3.75,\n    \"C\": \"=B62+0.25\"\n   },\n   {\n    \"row\": 63,\n    \"A\": \"=DATE(2032,7,28)\",\n    \"A_display\": \"Jul 28, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B63+0.25\"\n   },\n   {\n    \"row\": 64,\n    \"A\": \"=DATE(2032,9,15)\",\n    \"A_display\": \"Sep 15, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B64+0.25\"\n   },\n   {\n    \"row\": 65,\n    \"A\": \"=DATE(2032,10,27)\",\n    \"A_display\": \"Oct 27, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B65+0.25\"\n   },\n   {\n    \"row\": 66,\n    \"A\": \"=DATE(2032,12,15)\",\n    \"A_display\": \"Dec 15, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B66+0.25\"\n   }\n  ],\n  \"first_empty_row\": 67\n },\n \"tbl_RateChanges\": {\n  \"range\": \"E44:G63\",\n  \"header\": [\n   \"FOMC Meeting Date\",\n   \"Basis Point Change\",\n   \"Target Range\"\n  ],\n  \"last_rows\": [\n   {\n    \"row\": 58,\n    \"E_display\": \"28-Apr-32\",\n    \"F\": 0,\n    \"G\": \"3.75% to 4.00%\"\n   },\n   {\n    \"row\": 59,\n    \"E_display\": \"16-Jun-32\",\n    \"F\": 0,\n    \"G\": \"3.75% to 4.00%\"\n   },\n   {\n    \"row\": 60,\n    \"E_display\": \"28-Jul-32\",\n    \"F\": -25,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 61,\n    \"E_display\": \"15-Sep-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 62,\n    \"E_display\": \"27-Oct-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 63,\n    \"E_display\": \"15-Dec-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   }\n  ],\n  \"first_empty_row\": 64\n },\n \"commentary\": {\n  \"header_cell\": \"I44\",\n  \"last_cell\": \"I62\",\n  \"last_text\": \"December 15, 2032 — The Committee voted 11 to 0 to hold the target range at 3.50% to 3.75%. The statement said economic activity was expanding at a moderate pace and that inflation remained somewhat elevated. A new Summary of Economic Projections was released, with a median year-end projection of 3.25%. Source: Federal Reserve, https://www.federalreserve.gov/newsevents/pressreleases/monetary20321215a.htm\",\n  \"first_empty_cell\": \"I63\"\n },\n \"source_notes\": [\n  {\n   \"cell\": \"B66\",\n   \"text\": \"Source: Federal Reserve, https://www.federalreserve.gov/newsevents/pressreleases/monetary20321215a.htm — held at 3.50% to 3.75%.\"\n  }\n ]\n}"
+  },
+  {
+   "tool": "get_cell_ranges",
+   "result": "{\n \"sheet\": \"FOMC\",\n \"latest_update_input_block\": {\n  \"A5\": {\n   \"formula\": \"=DATE(2032,12,15)\",\n   \"display\": \"Dec 15, 2032\"\n  },\n  \"B5\": 3.5,\n  \"C5\": {\n   \"formula\": \"=B5+0.25\",\n   \"value\": 3.75\n  },\n  \"D5\": 0,\n  \"E5\": {\n   \"formula\": \"=TEXT(B5,\\\"0.00\\\")&\\\"% to \\\"&TEXT(C5,\\\"0.00\\\")&\\\"%\\\"\",\n   \"value\": \"3.50% to 3.75%\"\n  }\n },\n \"tbl_EFFR\": {\n  \"range\": \"A44:C66\",\n  \"header\": [\n   \"FOMC Meeting Date\",\n   \"Lower Bound\",\n   \"Upper Bound\"\n  ],\n  \"last_rows\": [\n   {\n    \"row\": 61,\n    \"A\": \"=DATE(2032,4,28)\",\n    \"A_display\": \"Apr 28, 2032\",\n    \"B\": 3.75,\n    \"C\": \"=B61+0.25\"\n   },\n   {\n    \"row\": 62,\n    \"A\": \"=DATE(2032,6,16)\",\n    \"A_display\": \"Jun 16, 2032\",\n    \"B\": 3.75,\n    \"C\": \"=B62+0.25\"\n   },\n   {\n    \"row\": 63,\n    \"A\": \"=DATE(2032,7,28)\",\n    \"A_display\": \"Jul 28, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B63+0.25\"\n   },\n   {\n    \"row\": 64,\n    \"A\": \"=DATE(2032,9,15)\",\n    \"A_display\": \"Sep 15, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B64+0.25\"\n   },\n   {\n    \"row\": 65,\n    \"A\": \"=DATE(2032,10,27)\",\n    \"A_display\": \"Oct 27, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B65+0.25\"\n   },\n   {\n    \"row\": 66,\n    \"A\": \"=DATE(2032,12,15)\",\n    \"A_display\": \"Dec 15, 2032\",\n    \"B\": 3.5,\n    \"C\": \"=B66+0.25\"\n   }\n  ],\n  \"first_empty_row\": 67\n },\n \"tbl_RateChanges\": {\n  \"range\": \"E44:G63\",\n  \"header\": [\n   \"FOMC Meeting Date\",\n   \"Basis Point Change\",\n   \"Target Range\"\n  ],\n  \"last_rows\": [\n   {\n    \"row\": 58,\n    \"E_display\": \"28-Apr-32\",\n    \"F\": 0,\n    \"G\": \"3.75% to 4.00%\"\n   },\n   {\n    \"row\": 59,\n    \"E_display\": \"16-Jun-32\",\n    \"F\": 0,\n    \"G\": \"3.75% to 4.00%\"\n   },\n   {\n    \"row\": 60,\n    \"E_display\": \"28-Jul-32\",\n    \"F\": -25,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 61,\n    \"E_display\": \"15-Sep-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 62,\n    \"E_display\": \"27-Oct-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   },\n   {\n    \"row\": 63,\n    \"E_display\": \"15-Dec-32\",\n    \"F\": 0,\n    \"G\": \"3.50% to 3.75%\"\n   }\n  ],\n  \"first_empty_row\": 64\n },\n \"commentary\": {\n  \"header_cell\": \"I44\",\n  \"last_cell\": \"I62\",\n  \"last_text\": \"December 15, 2032 — The Committee voted 11 to 0 to hold the target range at 3.50% to 3.75%. The statement said economic activity was expanding at a moderate pace and that inflation remained somewhat elevated. A new Summary of Economic Projections was released, with a median year-end projection of 3.25%. Source: Federal Reserve, https://www.federalreserve.gov/newsevents/pressreleases/monetary20321215a.htm\",\n  \"first_empty_cell\": \"I63\"\n },\n \"source_notes\": [\n  {\n   \"cell\": \"B66\",\n   \"text\": \"Source: Federal Reserve, https://www.federalreserve.gov/newsevents/pressreleases/monetary20321215a.htm — held at 3.50% to 3.75%.\"\n  }\n ]\n}"
+  },
+  {
+   "tool": "set_cell_range",
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  }
+ ]
+}

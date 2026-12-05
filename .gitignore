@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+# analyzer working folders and run output stay out of the code repo
+runs/
+*.local.yaml
+.env

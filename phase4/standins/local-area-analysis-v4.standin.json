@@ -1,0 +1,63 @@
+{
+ "server": "Word",
+ "tools": [
+  {
+   "name": "execute_office_js",
+   "description": "Run Office.js code against the open Word document and return what the code returns.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  },
+  {
+   "name": "search_doc_text",
+   "description": "Search the document body for text and return matching paragraphs with their positions.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ ],
+ "responses": [
+  {
+   "tool": "execute_office_js",
+   "match": {
+    "code": {
+     "office_write": true
+    }
+   },
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  },
+  {
+   "tool": "execute_office_js",
+   "result": "{\n \"document_variables\": {\n  \"rpt_subj_PropertyStreet\": \"4500 Example Industrial Way\",\n  \"rpt_subj_PropertyCity\": \"Marlow Falls\",\n  \"rpt_subj_PropertyStateAbbreviated\": \"OR\",\n  \"rpt_subj_PropertyZipCode\": \"97999\",\n  \"rpt_subj_PropertyCounty\": \"Example County\",\n  \"rpt_subj_PropertyName\": \"Example Distribution Center\",\n  \"PropertyType\": \"Industrial\",\n  \"rpt_assn_PropertyDescription\": \"A single-tenant distribution warehouse on a 12-acre site.\",\n  \"rpt_subj_PropertySiteLocation\": \"The subject is on the north side of Example Industrial Way, west of State Route 99.\"\n },\n \"change_tracking_mode\": \"Off\",\n \"content_control\": {\n  \"title\": \"Local Area Analysis\",\n  \"type\": \"RichText\",\n  \"paragraphs\": [\n   {\n    \"i\": 0,\n    \"style\": \"_cwHEADING LEVEL2\",\n    \"text\": \"Location Overview\"\n   },\n   {\n    \"i\": 1,\n    \"style\": \"_cwBODY\",\n    \"text\": \"THE SUBJECT IS LOCATED IN [COMMUNITY]; DESCRIBE BOUNDARIES AND DISTANCE TO THE CBD.\"\n   },\n   {\n    \"i\": 2,\n    \"style\": \"_cwHEADING LEVEL2\",\n    \"text\": \"Neighborhood Analysis\"\n   },\n   {\n    \"i\": 3,\n    \"style\": \"_cwBODY\",\n    \"text\": \"ITS RELATION TO CITY GROWTH PATTERN\"\n   },\n   {\n    \"i\": 4,\n    \"style\": \"_cwBODY\",\n    \"text\": \"AGE AND HISTORY OF AREA\"\n   },\n   {\n    \"i\": 5,\n    \"style\": \"_cwBODY\",\n    \"text\": \"PERCENT BUILT-UP\"\n   },\n   {\n    \"i\": 6,\n    \"style\": \"_cwBODY\",\n    \"text\": \"TYPICAL IMPROVEMENTS\"\n   },\n   {\n    \"i\": 7,\n    \"style\": \"_cwBODY\",\n    \"text\": \"MAJOR AREA INFLUENCES\"\n   },\n   {\n    \"i\": 8,\n    \"style\": \"_cwBODY\",\n    \"text\": \"PROXIMITY TO EMPLOYMENT\"\n   },\n   {\n    \"i\": 9,\n    \"style\": \"_cwBODY\",\n    \"text\": \"POPULATION TRENDS\"\n   },\n   {\n    \"i\": 10,\n    \"style\": \"_cwBODY\",\n    \"text\": \"EMPLOYMENT TRENDS\"\n   },\n   {\n    \"i\": 11,\n    \"style\": \"_cwHEADING LEVEL3\",\n    \"text\": \"Nearby and Adjacent Uses\"\n   },\n   {\n    \"i\": 12,\n    \"style\": \"_cwBODY\",\n    \"text\": \"THE SUBJECT’S PREDOMINANT LAND USES AND NOTABLE NEARBY DEVELOPMENT\"\n   },\n   {\n    \"i\": 13,\n    \"style\": \"_cwHEADING LEVEL3\",\n    \"text\": \"Special Hazards or Adverse Influences\"\n   },\n   {\n    \"i\": 14,\n    \"style\": \"_cwBODY\",\n    \"text\": \"DESCRIBE ADVERSE ENVIRONMENTAL CONDITIONS, FLOOD ZONE DESIGNATION AND SOILS\"\n   },\n   {\n    \"i\": 15,\n    \"style\": \"_cwHEADING LEVEL3\",\n    \"text\": \"Land Use Changes\"\n   },\n   {\n    \"i\": 16,\n    \"style\": \"_cwBODY\",\n    \"text\": \"CHANGING LAND USE PATTERNS IN THE CORRIDOR\"\n   },\n   {\n    \"i\": 17,\n    \"style\": \"_cwNR HEADING LEVEL 2\",\n    \"text\": \"Access\"\n   },\n   {\n    \"i\": 18,\n    \"style\": \"_cwBODY\",\n    \"text\": \"ACCESS INTRO\"\n   },\n   {\n    \"i\": 19,\n    \"style\": \"_cwTABLE BODY\",\n    \"text\": \"Local:\",\n    \"table\": \"Access table, row 1, label cell\"\n   },\n   {\n    \"i\": 20,\n    \"style\": \"_cwTABLE BODY\",\n    \"text\": \"LOCAL STREETS AND ARTERIALS\",\n    \"table\": \"Access table, row 1, content cell\"\n   },\n   {\n    \"i\": 21,\n    \"style\": \"_cwTABLE BODY\",\n    \"text\": \"Regional:\",\n    \"table\": \"Access table, row 2, label cell\"\n   },\n   {\n    \"i\": 22,\n    \"style\": \"_cwTABLE BODY\",\n    \"text\": \"INTERSTATES AND HIGHWAYS\",\n    \"table\": \"Access table, row 2, content cell\"\n   },\n   {\n    \"i\": 23,\n    \"style\": \"_cwHEADING LEVEL2\",\n    \"text\": \"Conclusion\"\n   },\n   {\n    \"i\": 24,\n    \"style\": \"_cwBODY\",\n    \"text\": \"SUMMARIZE THE AREA CONDITION AND LOCATION-BASED ADVANTAGES\"\n   }\n  ]\n },\n \"headings_found\": [\n  \"Local Area Analysis\"\n ]\n}"
+  },
+  {
+   "tool": "search_doc_text",
+   "match": {
+    "query": {
+     "contains": "Local Area Analysis"
+    }
+   },
+   "result": "{\n \"matches\": [\n  {\n   \"paragraph_index\": 0,\n   \"style\": \"_cwHEADING LEVEL2\",\n   \"text\": \"Local Area Analysis\"\n  }\n ]\n}"
+  },
+  {
+   "tool": "search_doc_text",
+   "result": "{\n \"matches\": []\n}"
+  }
+ ]
+}

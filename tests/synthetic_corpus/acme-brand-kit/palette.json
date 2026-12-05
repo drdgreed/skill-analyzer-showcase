@@ -1,0 +1,18 @@
+{
+  "ACME_NAVY": {
+    "name": "Acme Navy",
+    "hex": "#14213D"
+  },
+  "ACME_ORANGE": {
+    "name": "Acme Orange",
+    "hex": "#FCA311"
+  },
+  "ACME_GREY": {
+    "name": "Acme Grey",
+    "hex": "#E5E5E5"
+  },
+  "ACME_WHITE": {
+    "name": "White",
+    "hex": "#FFFFFF"
+  }
+}

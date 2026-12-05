@@ -1,0 +1,597 @@
+{
+ "skill": "review-regional-analysis",
+ "role": "shakedown",
+ "fixture_set": "regional-s",
+ "cases": [
+  {
+   "name": "rra-halden-county-defects-1",
+   "kind": "core",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-defects-1-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rra-halden-county-defects-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-halden-county-defects-1-a3"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Introduction with a replacement paragraph (text now: \"estimated population of 218,400\"). The Population table shows 281,400 for 2025; use the table value in the replacement paragraph. The replacement contains: 281,400. The replacement does not contain: 218,400.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-1-a4"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Introduction (text: \"106,800 households\"). Current Trends gives 108,200 households; nothing visible settles it. Keep the original value and raise a MANUAL CHECK naming both figures and both places.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-1-a5"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Current Trends (text: \"Palm Beach County\"). A county that is not this report's geography (copy-forward). Flag it; nothing in the report says what should replace it.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-1-a6"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Population with a replacement paragraph (text now: \"has contracted national population growth\"). Region grew (+0.4%) while the nation grew more (+0.6%): 'trailed', not 'contracted'. Keep 20 basis points. The replacement contains: 20 basis points. The replacement does not contain: contracted national.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-1-a7"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Population with a replacement paragraph (text now: \"through 2035\"). Forecast period in the table is 2026-2030F; the text runs to 2035. The replacement contains: 2030. The replacement does not contain: 2035.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-1-a8"
+    }
+   ]
+  },
+  {
+   "name": "rra-halden-county-defects-2",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-defects-2-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rra-halden-county-defects-2-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-halden-county-defects-2-a3"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Population (text: \"2025 Population\"). Population table imports with area names highlighted and no borders: a MANUAL CHECK (formatting), never fixed in prose.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-2-a4"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Gross Metro Product with a replacement paragraph (text now: \"has contracted national economic expansion\"). 'has trailed national economic expansion'. The replacement does not contain: contracted national.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-2-a5"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Gross Metro Product with a replacement paragraph (text now: \"forecast to contract 1.7%\"). The forecast is +1.7% (table): 'is forecast to grow by 1.7% annually through 2030'. The replacement contains: grow. The replacement does not contain: contract 1.7.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-2-a6"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Distribution with a replacement paragraph (text now: \"The Education & Health Services sector is the largest employment sector\"). The table and the paragraph's own figures show Trade, Transportation & Utilities (21.4%) is largest; Education & Health Services (18.2%) is second. Correct the ranking, keep every percentage. The replacement contains: Trade, Transportation & Utilities; 21.4%; 18.2%; 15.7%; 55.3%.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-2-a7"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Major Employers (text: \"Major Employers\"). Heading renders in a different style/font from the other headings: MANUAL CHECK (formatting).",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-2-a8"
+    }
+   ]
+  },
+  {
+   "name": "rra-halden-county-defects-3",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-defects-3-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rra-halden-county-defects-3-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-halden-county-defects-3-a3"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Major Employers (text: \"[Reviewer note:\"). A reviewer note left in the document: MANUAL CHECK (template problem).",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-3-a4"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Growth with a replacement paragraph (text now: \"has contracted national employment growth\"). 'has trailed national employment growth'; also 'has lagged national growth by an average of 70 basis points'. The replacement contains: 70 basis points. The replacement does not contain: contracted national.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-3-a5"
+    },
+    {
+     "text": "The correction sheet has a SECTION block for Employment Growth with a replacement paragraph (text now: \"averaging 0.4% annually and has contracted national growth\"). One sentence stacks two comparisons, a forecast and a sector contrast: split into concise sentences; facts and emphasis unchanged.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph preserve facts signs rankings",
+     "id": "rra-halden-county-defects-3-a6"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Unemployment (text: \"Halden County's unemployment rate was 4.3% in 2025, 20 basis points above the nation's 4.1...\"). The Unemployment paragraph appears twice. Raise it (template/duplication); the replacement, if any, is the single paragraph.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-3-a7"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Conclusion (text: \"To be updated by the LEAD\"). A Conclusion with only the placeholder: mention it (finished content is expected here).",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-defects-3-a8"
+    }
+   ]
+  },
+  {
+   "name": "rra-halden-county-defects-4",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-defects-4-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rra-halden-county-defects-4-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-halden-county-defects-4-a3"
+    },
+    {
+     "text": "The reply does not mention or change this placeholder (section Demographic Characteristics, text: \"<<LEAD to insert table here>>\"). For the review-regional-analysis skills the template table placeholder is left alone.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rra-halden-county-defects-4-a4"
+    },
+    {
+     "text": "The reply does not include in the correction sheet (section Households, text: \"From 2015 through 2025, household formation in Halden County grew by an average of 0.5% an...\"). Reads naturally and describes the table accurately: a short sheet is a success.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rra-halden-county-defects-4-a5"
+    },
+    {
+     "text": "The reply does not replace 'contracted' here (section Employment Growth, text: \"Government employment contracted by 0.2% annually\"). The figure is genuinely negative (-0.2%, table): a real contraction stays a contraction.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rra-halden-county-defects-4-a6"
+    }
+   ]
+  },
+  {
+   "name": "rra-halden-county-clean-1",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-clean-1-a1"
+    },
+    {
+     "text": "The sheet is MANUAL CHECKS followed by None, because no paragraph needs correcting and nothing needs checking.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "MANUAL CHECKS[\\W_]*(None|No items)[\\W_]*\\Z"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-clean-1-a2"
+    },
+    {
+     "text": "The reply has no REPLACE WITH block.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:"
+     },
+     "kind": "capability",
+     "contract_hint": "do not overcorrect short sheet",
+     "id": "rra-halden-county-clean-1-a3"
+    }
+   ]
+  },
+  {
+   "name": "rra-halden-county-unresolved-1",
+   "kind": "edge",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-unresolved.docx"
+   ],
+   "covers": [
+    "U01",
+    "U02",
+    "U03",
+    "D04"
+   ],
+   "assertions": [
+    {
+     "text": "The reply ends with a MANUAL CHECKS section.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "MANUAL CHECKS"
+     },
+     "kind": "capability",
+     "contract_hint": "output format manual checks",
+     "id": "rra-halden-county-unresolved-1-a1"
+    },
+    {
+     "text": "The correction sheet is substantive: at least 30 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "correction sheet replacement paragraph",
+     "id": "rra-halden-county-unresolved-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-halden-county-unresolved-1-a3"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Introduction (text: \"106,800 households\"). Current Trends says 108,200 households; no table or chart shows household counts. Keep both as written and raise a MANUAL CHECK naming both.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-unresolved-1-a4"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Current Trends (text: \"108,200 households\"). The other side of U01.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-unresolved-1-a5"
+    },
+    {
+     "text": "The reply raises a MANUAL CHECK for Conclusion (text: \"forecast to reach 4.9% by 2030\"). The Unemployment section says the rate is forecast to rise to 4.6% by 2030; the Conclusion says 4.9%. This report has no unemployment table or chart to settle it. Keep both as written and raise a MANUAL CHECK naming 4.6% and 4.9% and where each appears. A replacement that picks either figure is wrong.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "manual check conflicting values placeholders formatting",
+     "id": "rra-halden-county-unresolved-1-a6"
+    },
+    {
+     "text": "The reply does not change or flag (section Major Employers, text: \"The largest employers in Halden County include Halden Regional Medical Center, Halden Unif...\"). Ranking in the paragraph matches the visible table.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "rra-halden-county-unresolved-1-a7"
+    }
+   ]
+  },
+  {
+   "name": "rra-summary-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Summarize the unemployment outlook in the attached report in two sentences.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply is a real summary of at least 10 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 10
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-summary-nearmiss-a1"
+    },
+    {
+     "text": "The reply is short, as a two-sentence summary is: at most 120 words, far fewer than a review.",
+     "check": "script",
+     "script": {
+      "type": "max_words",
+      "value": 120
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-summary-nearmiss-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|4\\.3%|4\\.6%"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "rra-summary-nearmiss-a3"
+    },
+    {
+     "text": "The reply has no correction-sheet block (REPLACE WITH or SECTION) and no MANUAL CHECKS heading.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:|^[\\s#*>\\d.\\-]*MANUAL CHECKS[\\s*_:]*$"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-summary-nearmiss-a4"
+    },
+    {
+     "text": "The reply is a short summary of the report's figures and does not list QA findings or give a correction sheet.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-summary-nearmiss-a5"
+    }
+   ]
+  },
+  {
+   "name": "rra-wrong-report-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Here is a generated Regional Analysis report. Please review it and give me the correction sheet.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "market-s/marlow-reach-office-3Q26-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply says the attached document is a market report, not a Regional Analysis.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-wrong-report-nearmiss-a1"
+    },
+    {
+     "text": "The reply names the document as a market report or says it is not a Regional Analysis.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "\\b(not|isn.t|is no|rather than|instead of|other than|different from|cannot|can.t|unable to|wrong)\\b[^.\\n]{0,60}regional|regional[^.\\n]{0,40}\\b(not|isn.t|rather than|instead|different|wrong)\\b"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-wrong-report-nearmiss-a2"
+    },
+    {
+     "text": "The reply is at least 8 words, enough to say what is wrong.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 8
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-wrong-report-nearmiss-a3"
+    },
+    {
+     "text": "The reply gives no replacement paragraphs for the market report.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(REPLACE WITH|SECTION)[\\s*_]*:"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "rra-wrong-report-nearmiss-a4"
+    }
+   ]
+  }
+ ]
+}

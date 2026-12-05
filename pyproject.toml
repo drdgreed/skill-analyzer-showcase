@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-analyzer"
+version = "0.3.1"
+description = "Ingest Claude skills, characterize them, measure cost, recommend revisions and prove equivalence with tests."
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6", "jsonschema>=4", "click>=8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+docx = ["python-docx>=1.1"]
+
+[project.scripts]
+skill-analyzer = "skill_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["skill_analyzer*"]
+
+[tool.setuptools.package-data]
+skill_analyzer = ["schemas/*.json", "prompts/*.md", "lessons/*.json", "injections/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

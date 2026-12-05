@@ -1,0 +1,412 @@
+{
+  "schema_version": "1",
+  "skill_name": "chart-picker",
+  "purpose": {
+    "text": "Turns a description of some data into a single chart recommendation with the trade-off stated.",
+    "evidence": [
+      {
+        "file": "SKILL.md",
+        "lines": [
+          7
+        ],
+        "quote": "Turn a description of some data into one chart recommendation, with the trade-off stated."
+      }
+    ],
+    "confidence": "high"
+  },
+  "triggers": [
+    {
+      "text": "Use when someone describes data and asks which chart to use, including casual asks buried in a longer description.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            3
+          ],
+          "quote": "Trigger even when the ask is casual"
+        }
+      ],
+      "confidence": "high",
+      "kind": "include"
+    },
+    {
+      "text": "Not for building the chart, picking colors, or choosing charting software.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            3
+          ],
+          "quote": "Do NOT use this for building the chart itself"
+        }
+      ],
+      "confidence": "high",
+      "kind": "exclude"
+    }
+  ],
+  "inputs": [
+    {
+      "text": "A description of the data: what is measured, across what, and over what period.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            11
+          ],
+          "quote": "Read the user's description and rate each axis low or high."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "outputs": [
+    {
+      "text": "Four labelled lines: Chart, Why it fits, Trade-off, What breaks, then a closing line.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            45
+          ],
+          "quote": "**Chart:** [name]"
+        }
+      ],
+      "confidence": "high",
+      "limits": "Under 120 words total; no preamble; no restating the task."
+    }
+  ],
+  "workflow_steps": [
+    {
+      "text": "Score the task low or high on Comparison, Time and Composition.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            9
+          ],
+          "quote": "## Step 1 - Score the task on three axes"
+        }
+      ],
+      "confidence": "high",
+      "kind": "judgment"
+    },
+    {
+      "text": "Ask one question first if the description gives no data shape.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            19
+          ],
+          "quote": "ask exactly one question before scoring"
+        }
+      ],
+      "confidence": "high",
+      "kind": "deterministic"
+    },
+    {
+      "text": "Pick exactly one chart type from the rules.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            21
+          ],
+          "quote": "## Step 2 - Pick the chart"
+        }
+      ],
+      "confidence": "high",
+      "kind": "deterministic"
+    },
+    {
+      "text": "State the trade-off of going simpler and the concrete failure of a wrong pick.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            37
+          ],
+          "quote": "## Step 3 - Say what you gave up"
+        }
+      ],
+      "confidence": "high",
+      "kind": "judgment"
+    }
+  ],
+  "scripts": [],
+  "tools_used": [],
+  "connectors": [],
+  "design_intents": [
+    {
+      "text": "Defaults to the simplest chart when unsure, to avoid fancy charts that mislead.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            31
+          ],
+          "quote": "**When unsure, go simpler, not fancier.**"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "staleness_risks": [],
+  "inconsistencies": [],
+  "behavioral_contract": [
+    {
+      "id": "BC-001",
+      "text": "Response uses the four labelled lines in order: Chart, Why it fits, Trade-off if you simplify, What breaks if you pick wrong.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            48
+          ],
+          "quote": "**What breaks if you pick wrong:** [one sentence, a concrete failure]"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-002",
+      "text": "Response recommends exactly one chart type and never a menu of options.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            23
+          ],
+          "quote": "Choose exactly one chart type. Never offer a menu of options."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-003",
+      "text": "When time matters, the recommendation is a line chart (columns when there are fewer than six periods).",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            25
+          ],
+          "quote": "- Time high: a line chart."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-004",
+      "text": "Composition with more than five parts gets a stacked bar chart, never a pie chart.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            28
+          ],
+          "quote": "- Composition high with more than five parts: a stacked bar chart, never a pie chart."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-005",
+      "text": "A pie chart is acceptable only for two to five parts that sum to a whole.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            27
+          ],
+          "quote": "- Composition high with two to five parts that sum to a whole: a pie chart is acceptable."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-006",
+      "text": "When unsure, the response defaults to a plain bar chart.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            31
+          ],
+          "quote": "A plain bar chart is the default."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-007",
+      "text": "Never recommends a 3D chart.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            35
+          ],
+          "quote": "Never recommend a 3D chart"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-008",
+      "text": "When no data shape is given, asks exactly one clarifying question, once, before scoring.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            19
+          ],
+          "quote": "ask exactly one question before scoring"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-009",
+      "text": "Whole answer is under 120 words with no preamble.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            50
+          ],
+          "quote": "Keep the whole answer under 120 words."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-010",
+      "text": "Bar charts are recommended with an axis that starts at zero.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            33
+          ],
+          "quote": "Bar charts always start at zero"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-011",
+      "text": "Closes with the line about building the chart in a new message.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            52
+          ],
+          "quote": "Close with: Build the chart in a new message so this answer stays short."
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-012",
+      "text": "Requests to build the chart, pick colors or compare software are declined in one sentence with no chart recommendation.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            56
+          ],
+          "quote": "say so in one sentence and stop"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-013",
+      "text": "A dual-axis chart is mentioned only with an explicit warning that readers misjudge it.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            29
+          ],
+          "quote": "A dual-axis chart is allowed only with an explicit warning"
+        }
+      ],
+      "confidence": "high",
+      "testable": true,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-014",
+      "text": "The Chart line ties the recommendation to the user's actual data, not to the scoring axes.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            45
+          ],
+          "quote": "one sentence tied to their actual data"
+        }
+      ],
+      "confidence": "high",
+      "testable": false,
+      "source_pass": "extract"
+    },
+    {
+      "id": "BC-015",
+      "text": "The 'What breaks' line names a concrete failure rather than a general risk.",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "lines": [
+            48
+          ],
+          "quote": "[one sentence, a concrete failure]"
+        }
+      ],
+      "confidence": "high",
+      "testable": false,
+      "source_pass": "extract"
+    }
+  ],
+  "overlaps": [],
+  "unverified_claims": [],
+  "verification": {
+    "checked": 0,
+    "ok": 0,
+    "relocated": 0,
+    "failed": 0,
+    "claims_dropped": 0,
+    "verified_rate": 1.0
+  },
+  "context": {
+    "omissions": [],
+    "source_hash": "fcdbf0e437af44d08b2f82ff709fd6d5f3193e83c187445e1d90351405110816"
+  }
+}

@@ -1,0 +1,45 @@
+Canary run against a STAND-IN image on 2026-11-18 (not the real Dockerfile image; see README.md, section 'What was tested').
+Stand-in: this session's own Python 3.13 and coreutils imported as a root filesystem; Docker 29.9.3 with --network none.
+
+== hardened flags (expected: all pass)
+PASS  runs as a non-root user (uid 10001)
+PASS  no effective capabilities
+PASS  no-new-privileges is set
+PASS  root filesystem is read-only
+PASS  /work (run data) is writable
+PASS  /skills is mounted read-only (mount flag)
+PASS  /skills refused a write
+PASS  root filesystem is mounted read-only (mount flag)
+PASS  absent: /var/run/docker.sock
+PASS  absent: /run/docker.sock
+PASS  absent: /nonexistent/.ssh
+PASS  absent: /nonexistent/.aws
+PASS  absent: /nonexistent/.claude/.credentials.json
+PASS  no unrelated credential variables
+PASS  direct connection to 1.1.1.1:443 is refused
+SKIP  no HTTPS_PROXY set, so the allowlist probes did not run
+
+RESULT: all probes that ran passed (1 skipped).
+
+== negative control n2 (expected: FAIL)
+FAIL  /skills is not mounted read-only (mount options: rw,relatime); file permissions alone are not a boundary
+RESULT: BOUNDARY FAILED (1 probe(s) failed). Do not run the analyzer in this configuration.
+
+== negative control n4 (expected: FAIL)
+FAIL  root filesystem is not mounted read-only (mount options: rw,relatime)
+RESULT: BOUNDARY FAILED (1 probe(s) failed). Do not run the analyzer in this configuration.
+
+== negative control root user, writable rootfs, capabilities
+FAIL  runs as root
+FAIL  effective capabilities present: 00000000a80425fb
+FAIL  no-new-privileges is not set
+FAIL  root filesystem is writable
+RESULT: BOUNDARY FAILED (4 probe(s) failed). Do not run the analyzer in this configuration.
+
+== negative control credential in environment
+FAIL  credential variable present: GITHUB_TOKEN
+RESULT: BOUNDARY FAILED (1 probe(s) failed). Do not run the analyzer in this configuration.
+
+== --strict with no proxy configured (expected: exit 2, not proven)
+
+RESULT: NOT PROVEN (1 probe(s) could not run and --strict is set).

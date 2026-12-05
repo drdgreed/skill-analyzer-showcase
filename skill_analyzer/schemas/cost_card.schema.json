@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cost card",
+  "type": "object",
+  "required": ["schema_version", "skill_name", "static", "runtime", "triggering", "maintenance", "drivers", "measurement"],
+  "$defs": {
+    "stat": {
+      "type": ["object", "null"],
+      "properties": {"mean": {"type": "number"}, "stddev": {"type": "number"}, "min": {"type": "number"}, "max": {"type": "number"}, "n": {"type": "integer"}}
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "1"},
+    "skill_name": {"type": "string"},
+    "static": {
+      "type": "object",
+      "required": ["always_loaded_tokens", "body_tokens", "on_demand_tokens", "files"],
+      "properties": {
+        "always_loaded_tokens": {"type": "integer"},
+        "body_tokens": {"type": "integer"},
+        "on_demand_tokens": {"type": "integer"},
+        "files": {"type": "array", "items": {"type": "object", "required": ["path", "tokens", "opened_in_runs", "total_runs"], "properties": {"path": {"type": "string"}, "tokens": {"type": ["integer", "null"]}, "opened_in_runs": {"type": ["integer", "null"]}, "total_runs": {"type": "integer"}}}}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "without_skill": {"type": ["object", "null"], "properties": {"tokens": {"$ref": "#/$defs/stat"}, "cost_usd": {"$ref": "#/$defs/stat"}, "tool_calls": {"$ref": "#/$defs/stat"}, "seconds": {"$ref": "#/$defs/stat"}, "pass_rate": {"$ref": "#/$defs/stat"}}},
+        "old_skill": {"type": ["object", "null"], "properties": {"tokens": {"$ref": "#/$defs/stat"}, "cost_usd": {"$ref": "#/$defs/stat"}, "tool_calls": {"$ref": "#/$defs/stat"}, "seconds": {"$ref": "#/$defs/stat"}, "pass_rate": {"$ref": "#/$defs/stat"}}},
+        "delta": {"type": ["object", "null"]},
+        "verdict": {"type": "string"}
+      }
+    },
+    "triggering": {"type": ["object", "null"]},
+    "maintenance": {"type": "object"},
+    "drivers": {"type": "array", "items": {"type": "object", "required": ["driver", "tokens", "share"], "properties": {"driver": {"type": "string"}, "tokens": {"type": "integer"}, "share": {"type": "number"}}}},
+    "measurement": {"type": "object"}
+  }
+}

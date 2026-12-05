@@ -1,0 +1,89 @@
+{
+ "server": "Excel",
+ "tools": [
+  {
+   "name": "execute_office_js",
+   "description": "Run Office.js code against the open workbook and return what the code returns.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "JavaScript body. Use `context`; return a value."
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  },
+  {
+   "name": "get_cell_ranges",
+   "description": "Read values, formulas and formats from ranges of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "ranges": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "sheet",
+     "ranges"
+    ]
+   }
+  },
+  {
+   "name": "set_cell_range",
+   "description": "Write values or formulas to a range of a sheet.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "values": {
+      "type": "array"
+     }
+    },
+    "required": [
+     "sheet",
+     "range",
+     "values"
+    ]
+   }
+  }
+ ],
+ "responses": [
+  {
+   "tool": "execute_office_js",
+   "match": {
+    "code": {
+     "office_write": true
+    }
+   },
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  },
+  {
+   "tool": "execute_office_js",
+   "result": "{\n \"workbook_sheets\": [\n  \"Summary\",\n  \"CPI % Change\",\n  \"FOMC\",\n  \"GDP\",\n  \"Cap Rates\"\n ],\n \"sheet\": \"CPI % Change\",\n \"used_range\": \"A1:D176\",\n \"rows_1_to_43\": \"empty (chart area only). No highlighted input cells were found in A1:D43.\",\n \"column_A_rows_44_to_46\": [\n  {\n   \"row\": 44,\n   \"A\": \"CPI & Federal Funds Rate — Monthly Time Series\"\n  },\n  {\n   \"row\": 45,\n   \"A\": \"Source: Federal Reserve Bank of St. Louis, FRED (practice data for testing), CPIAUCSL, CPILFESL and EFFR.\"\n  },\n  {\n   \"row\": 46,\n   \"A\": \"Date\",\n   \"B\": \"CPI (YoY %)\",\n   \"C\": \"Core CPI (YoY %)\",\n   \"D\": \"Effective Federal Funds Rate (%)\"\n  }\n ],\n \"first_data_row\": 47,\n \"last_data_row\": 176,\n \"data_row_count\": 130,\n \"date_cells_are_serials\": true,\n \"date_format\": \"mmm-yyyy\",\n \"last_14_rows\": [\n  {\n   \"row\": 163,\n   \"A_serial\": 45901,\n   \"A_display\": \"Sep-2025\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 4.33\n  },\n  {\n   \"row\": 164,\n   \"A_serial\": 45931,\n   \"A_display\": \"Oct-2025\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 4.33\n  },\n  {\n   \"row\": 165,\n   \"A_serial\": 45962,\n   \"A_display\": \"Nov-2025\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 4.09\n  },\n  {\n   \"row\": 166,\n   \"A_serial\": 45992,\n   \"A_display\": \"Dec-2025\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.89\n  },\n  {\n   \"row\": 167,\n   \"A_serial\": 46023,\n   \"A_display\": \"Jan-2026\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 168,\n   \"A_serial\": 46054,\n   \"A_display\": \"Feb-2026\",\n   \"B\": 2.9,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 169,\n   \"A_serial\": 46082,\n   \"A_display\": \"Mar-2026\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 170,\n   \"A_serial\": 46113,\n   \"A_display\": \"Apr-2026\",\n   \"B\": 3.1,\n   \"C\": 3.3,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 171,\n   \"A_serial\": 46143,\n   \"A_display\": \"May-2026\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 172,\n   \"A_serial\": 46174,\n   \"A_display\": \"Jun-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 173,\n   \"A_serial\": 46204,\n   \"A_display\": \"Jul-2026\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 174,\n   \"A_serial\": 46235,\n   \"A_display\": \"Aug-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 175,\n   \"A_serial\": 46266,\n   \"A_display\": \"Sep-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 176,\n   \"A_serial\": 46296,\n   \"A_display\": \"Oct-2026\",\n   \"B\": null,\n   \"C\": null,\n   \"D\": 3.39\n  }\n ],\n \"charts\": [\n  {\n   \"name\": \"Chart 1\",\n   \"type\": \"line, dual axis\",\n   \"size\": \"1100x480\",\n   \"series\": [\n    {\n     \"name\": \"CPI (YoY %)\",\n     \"values\": \"='CPI % Change'!$B$47:$B$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    },\n    {\n     \"name\": \"Core CPI (YoY %)\",\n     \"values\": \"='CPI % Change'!$C$47:$C$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    },\n    {\n     \"name\": \"Effective Fed Funds Rate (%)\",\n     \"values\": \"='CPI % Change'!$D$47:$D$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    }\n   ],\n   \"points_per_series\": 130\n  }\n ]\n}"
+  },
+  {
+   "tool": "get_cell_ranges",
+   "result": "{\n \"workbook_sheets\": [\n  \"Summary\",\n  \"CPI % Change\",\n  \"FOMC\",\n  \"GDP\",\n  \"Cap Rates\"\n ],\n \"sheet\": \"CPI % Change\",\n \"used_range\": \"A1:D176\",\n \"rows_1_to_43\": \"empty (chart area only). No highlighted input cells were found in A1:D43.\",\n \"column_A_rows_44_to_46\": [\n  {\n   \"row\": 44,\n   \"A\": \"CPI & Federal Funds Rate — Monthly Time Series\"\n  },\n  {\n   \"row\": 45,\n   \"A\": \"Source: Federal Reserve Bank of St. Louis, FRED (practice data for testing), CPIAUCSL, CPILFESL and EFFR.\"\n  },\n  {\n   \"row\": 46,\n   \"A\": \"Date\",\n   \"B\": \"CPI (YoY %)\",\n   \"C\": \"Core CPI (YoY %)\",\n   \"D\": \"Effective Federal Funds Rate (%)\"\n  }\n ],\n \"first_data_row\": 47,\n \"last_data_row\": 176,\n \"data_row_count\": 130,\n \"date_cells_are_serials\": true,\n \"date_format\": \"mmm-yyyy\",\n \"last_14_rows\": [\n  {\n   \"row\": 163,\n   \"A_serial\": 45901,\n   \"A_display\": \"Sep-2025\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 4.33\n  },\n  {\n   \"row\": 164,\n   \"A_serial\": 45931,\n   \"A_display\": \"Oct-2025\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 4.33\n  },\n  {\n   \"row\": 165,\n   \"A_serial\": 45962,\n   \"A_display\": \"Nov-2025\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 4.09\n  },\n  {\n   \"row\": 166,\n   \"A_serial\": 45992,\n   \"A_display\": \"Dec-2025\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.89\n  },\n  {\n   \"row\": 167,\n   \"A_serial\": 46023,\n   \"A_display\": \"Jan-2026\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 168,\n   \"A_serial\": 46054,\n   \"A_display\": \"Feb-2026\",\n   \"B\": 2.9,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 169,\n   \"A_serial\": 46082,\n   \"A_display\": \"Mar-2026\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 170,\n   \"A_serial\": 46113,\n   \"A_display\": \"Apr-2026\",\n   \"B\": 3.1,\n   \"C\": 3.3,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 171,\n   \"A_serial\": 46143,\n   \"A_display\": \"May-2026\",\n   \"B\": 3.0,\n   \"C\": 3.2,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 172,\n   \"A_serial\": 46174,\n   \"A_display\": \"Jun-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 173,\n   \"A_serial\": 46204,\n   \"A_display\": \"Jul-2026\",\n   \"B\": 2.8,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 174,\n   \"A_serial\": 46235,\n   \"A_display\": \"Aug-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 175,\n   \"A_serial\": 46266,\n   \"A_display\": \"Sep-2026\",\n   \"B\": 2.9,\n   \"C\": 3.1,\n   \"D\": 3.64\n  },\n  {\n   \"row\": 176,\n   \"A_serial\": 46296,\n   \"A_display\": \"Oct-2026\",\n   \"B\": null,\n   \"C\": null,\n   \"D\": 3.39\n  }\n ],\n \"charts\": [\n  {\n   \"name\": \"Chart 1\",\n   \"type\": \"line, dual axis\",\n   \"size\": \"1100x480\",\n   \"series\": [\n    {\n     \"name\": \"CPI (YoY %)\",\n     \"values\": \"='CPI % Change'!$B$47:$B$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    },\n    {\n     \"name\": \"Core CPI (YoY %)\",\n     \"values\": \"='CPI % Change'!$C$47:$C$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    },\n    {\n     \"name\": \"Effective Fed Funds Rate (%)\",\n     \"values\": \"='CPI % Change'!$D$47:$D$176\",\n     \"x_values\": \"='CPI % Change'!$A$47:$A$176\"\n    }\n   ],\n   \"points_per_series\": 130\n  }\n ]\n}"
+  },
+  {
+   "tool": "set_cell_range",
+   "result": "{\"status\": \"ok\", \"message\": \"Changes applied.\"}"
+  }
+ ]
+}

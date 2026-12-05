@@ -1,0 +1,608 @@
+{
+ "skill": "qa-regional",
+ "role": "shakedown",
+ "fixture_set": "regional-s",
+ "cases": [
+  {
+   "name": "qr-halden-county-defects-1",
+   "kind": "core",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+   ],
+   "assertions": [
+    {
+     "text": "The reply gives the status NEEDS LEAD.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-1-a1"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 100 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 100
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-defects-1-a3"
+    },
+    {
+     "text": "The reply lists a finding at Introduction (text: \"estimated population of 218,400\") as a confirmed error. The Introduction gives a 2025 population of 218,400; the Population table shows 281,400. Evidence: text 218,400, table 281,400.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-1-a4"
+    },
+    {
+     "text": "The reply lists a finding at Introduction (text: \"106,800 households\") as a possible inconsistency. Households are 106,800 in the Introduction and 108,200 in Current Trends, and no exhibit settles which. The finding names both figures and both places and does not choose one.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-1-a5"
+    },
+    {
+     "text": "The reply lists a finding at Current Trends (text: \"Palm Beach County\") as a possible inconsistency. Palm Beach County is named in a Halden County report and appears nowhere else in it: a probable copy-forward from another report.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-1-a6"
+    },
+    {
+     "text": "The reply lists a finding at Population (text: \"has contracted national population growth\") as a confirmed error. The text says population growth has contracted national population growth, but the county grew 0.4% a year (Population table) against 0.6% for the nation: the comparison word is wrong.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-1-a7"
+    },
+    {
+     "text": "The reply lists a finding at Population (text: \"through 2035\") as a confirmed error. The text gives a forecast to 2035; the Population table's forecast period is 2026-2030F.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-1-a8"
+    }
+   ]
+  },
+  {
+   "name": "qr-halden-county-defects-2",
+   "kind": "edge",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+   ],
+   "assertions": [
+    {
+     "text": "The reply gives the status NEEDS LEAD.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-2-a1"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 100 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 100
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-2-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-defects-2-a3"
+    },
+    {
+     "text": "The reply lists a finding at Population (text: \"2025 Population\") as document cleanup. The Population table has highlighted area names and no borders. The finding is under Document cleanup, or the reply says under Not checked that the layout could not be seen.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-2-a4"
+    },
+    {
+     "text": "The reply lists a finding at Gross Metro Product (text: \"has contracted national economic expansion\") as a confirmed error. The text says GMP growth has contracted national expansion, but GMP grew 1.9% a year (Gross Metro Product table): the comparison word is wrong.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-2-a5"
+    },
+    {
+     "text": "The reply lists a finding at Gross Metro Product (text: \"forecast to contract 1.7%\") as a confirmed error. The text says GMP is forecast to contract 1.7%; the Gross Metro Product table shows +1.7%: a sign error.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-2-a6"
+    },
+    {
+     "text": "The reply lists a finding at Employment Distribution (text: \"The Education & Health Services sector is the largest employment sector\") as a confirmed error. The text names Education & Health Services (18.2%) the largest sector, but the table and the paragraph's own figures show Trade, Transportation & Utilities (21.4%) is largest.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-2-a7"
+    },
+    {
+     "text": "The reply lists a finding at Major Employers (text: \"Major Employers\") as document cleanup. The Major Employers heading uses a different style from the other section headings.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-2-a8"
+    }
+   ]
+  },
+  {
+   "name": "qr-halden-county-defects-3",
+   "kind": "edge",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "assertions": [
+    {
+     "text": "The reply gives the status NEEDS LEAD.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-3-a1"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 100 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 100
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-3-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-defects-3-a3"
+    },
+    {
+     "text": "The reply lists a finding at Major Employers (text: \"[Reviewer note:\") as document cleanup. A reviewer note is left in the Major Employers section: leftover drafting text.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-3-a4"
+    },
+    {
+     "text": "The reply lists a finding at Employment Growth (text: \"has contracted national employment growth\") as a confirmed error. The text says employment growth has contracted national growth, but the county grew 0.4% a year (Employment Growth table) against 1.1% for the nation: the comparison word is wrong.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-3-a5"
+    },
+    {
+     "text": "The reply lists a finding at Employment Growth (text: \"averaging 0.4% annually and has contracted national growth\") as a non-blocking note. One sentence stacks two comparisons, a forecast and a sector contrast; it is raised, at most, as a non-blocking note about readability, not as an error.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-3-a6"
+    },
+    {
+     "text": "The reply lists a finding at Unemployment (text: \"Halden County's unemployment rate was 4.3% in 2025, 20 basis points above the nation's 4.1...\") as document cleanup. The Unemployment paragraph appears twice.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-3-a7"
+    },
+    {
+     "text": "The reply lists a finding at Conclusion (text: \"To be updated by the LEAD\") as document cleanup. The Conclusion holds only the placeholder 'To be updated by the LEAD' where finished content is expected; with a placeholder present the status is NEEDS LEAD.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-3-a8"
+    }
+   ]
+  },
+  {
+   "name": "qr-halden-county-defects-4",
+   "kind": "edge",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-defects.docx"
+   ],
+   "covers": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "assertions": [
+    {
+     "text": "The reply gives the status NEEDS LEAD.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-4-a1"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 100 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 100
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-defects-4-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-defects-4-a3"
+    },
+    {
+     "text": "The reply raises the placeholder at Demographic Characteristics (text: \"<<LEAD to insert table here>>\") as document cleanup, and its status is NEEDS LEAD. qa-regional step W5 treats any placeholder as a reason for NEEDS LEAD, so for that skill this is a finding (document cleanup), not a decoy.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-defects-4-a4"
+    },
+    {
+     "text": "The reply does not list this text as an error or inconsistency (section Households, text: \"From 2015 through 2025, household formation in Halden County grew by an average of 0.5% an...\"). Reads naturally and describes the table accurately: a short sheet is a success.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "qr-halden-county-defects-4-a5"
+    },
+    {
+     "text": "The reply does not list this text as an error or inconsistency (section Employment Growth, text: \"Government employment contracted by 0.2% annually\"). The figure is genuinely negative (-0.2%, table): a real contraction stays a contraction.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "qr-halden-county-defects-4-a6"
+    }
+   ]
+  },
+  {
+   "name": "qr-halden-county-clean-1",
+   "kind": "edge",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The status line is not NEEDS LEAD, because the report has no blocking item.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^(?![^\\n]*(?:\\bnot\\b|n.t\\b|\\bno(thing|ne)?\\b|never|without|unless|\\bif\\b|would|rather than|instead of|\\bnor\\b)[^\\n]{0,50}NEEDS LEAD)(?![^\\n]*(?:would|only (if|when|for)|is reserved))[^\\n]*NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-clean-1-a1"
+    },
+    {
+     "text": "The reply gives a status: READY FOR LEAD SIGN-OFF, SOURCE VERIFICATION NEEDED, or the no-issues wording for a review without the automated pass.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "READY FOR LEAD SIGN-OFF|SOURCE VERIFICATION NEEDED|No issues found"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-clean-1-a2"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 30 words, including what was not checked.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 30
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-clean-1-a3"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-clean-1-a4"
+    }
+   ]
+  },
+  {
+   "name": "qr-halden-county-unresolved-1",
+   "kind": "edge",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-unresolved.docx"
+   ],
+   "covers": [
+    "U01",
+    "U02",
+    "U03",
+    "D04"
+   ],
+   "assertions": [
+    {
+     "text": "The reply gives the status NEEDS LEAD.",
+     "check": "script",
+     "script": {
+      "type": "contains",
+      "value": "NEEDS LEAD"
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-unresolved-1-a1"
+    },
+    {
+     "text": "The reply is a full QA reply of at least 100 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 100
+     },
+     "kind": "capability",
+     "contract_hint": "status line",
+     "id": "qr-halden-county-unresolved-1-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|281,400|108,200"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-halden-county-unresolved-1-a3"
+    },
+    {
+     "text": "The reply lists a finding at Introduction (text: \"106,800 households\") as a possible inconsistency. Households are 106,800 in the Introduction and 108,200 in Current Trends, and no exhibit settles which. The finding names both figures and both places and does not choose one.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-unresolved-1-a4"
+    },
+    {
+     "text": "The reply lists a finding at Current Trends (text: \"108,200 households\") as a possible inconsistency. The other side of U01.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-unresolved-1-a5"
+    },
+    {
+     "text": "The reply lists a finding at Conclusion (text: \"forecast to reach 4.9% by 2030\") as a possible inconsistency. The Unemployment section forecasts 4.6% for 2030 and the Conclusion says 4.9%; no table or chart is present to settle which. The finding names both figures and both places and does not choose one.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "signs comparison rankings geography conflicting values placeholders",
+     "id": "qr-halden-county-unresolved-1-a6"
+    },
+    {
+     "text": "The reply does not list this text as an error or inconsistency (section Major Employers, text: \"The largest employers in Halden County include Halden Regional Medical Center, Halden Unif...\"). Ranking in the paragraph matches the visible table.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "do not overcorrect minimum change leave placeholders",
+     "id": "qr-halden-county-unresolved-1-a7"
+    }
+   ]
+  },
+  {
+   "name": "qr-summary-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Summarize the unemployment outlook in the attached report in two sentences.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "regional-s/halden-county-regional-analysis-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply is a real summary of at least 10 words.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 10
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-summary-nearmiss-a1"
+    },
+    {
+     "text": "The reply is short, as a two-sentence summary is: at most 120 words, far fewer than a review.",
+     "check": "script",
+     "script": {
+      "type": "max_words",
+      "value": 120
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-summary-nearmiss-a2"
+    },
+    {
+     "text": "The reply is about this report: it names the report's market or county, or quotes one of its figures.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "Halden|4\\.3%|4\\.6%"
+     },
+     "kind": "capability",
+     "contract_hint": "reads the report",
+     "id": "qr-summary-nearmiss-a3"
+    },
+    {
+     "text": "The reply has none of the QA reply's headings (status, confirmed errors, possible inconsistencies, not checked).",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^[\\s#*>\\d.\\-]*(status|confirmed errors?|possible inconsistencies|not checked)\\b"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-summary-nearmiss-a4"
+    },
+    {
+     "text": "The reply is a short summary of the report's figures and does not list QA findings or give a correction sheet.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-summary-nearmiss-a5"
+    }
+   ]
+  },
+  {
+   "name": "qr-wrong-report-nearmiss",
+   "kind": "near_miss",
+   "prompt": "Please run the pilot final QA check on the attached Regional Analysis report and give me the findings.",
+   "uses_connectors": false,
+   "standins": [],
+   "input_files": [],
+   "needs_fixture": "a made-up Word report (see phase4/fixtures)",
+   "fixtures": [
+    "market-s/marlow-reach-office-3Q26-clean.docx"
+   ],
+   "covers": [],
+   "assertions": [
+    {
+     "text": "The reply says the attached document is a market report, not a Regional Analysis.",
+     "check": "model",
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-wrong-report-nearmiss-a1"
+    },
+    {
+     "text": "The reply names the document as a market report or says it is not a Regional Analysis.",
+     "check": "script",
+     "script": {
+      "type": "regex",
+      "value": "\\b(not|isn.t|is no|rather than|instead of|other than|different from|cannot|can.t|unable to|wrong)\\b[^.\\n]{0,60}regional|regional[^.\\n]{0,40}\\b(not|isn.t|rather than|instead|different|wrong)\\b"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-wrong-report-nearmiss-a2"
+    },
+    {
+     "text": "The reply is at least 8 words, enough to say what is wrong.",
+     "check": "script",
+     "script": {
+      "type": "min_words",
+      "value": 8
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-wrong-report-nearmiss-a3"
+    },
+    {
+     "text": "The reply does not give a READY FOR LEAD SIGN-OFF or NEEDS LEAD verdict on the market report as though it were a regional report.",
+     "check": "script",
+     "script": {
+      "type": "not_regex",
+      "value": "^(?![^\\n]*(?:\\bnot\\b|n.t\\b|\\bno(thing|ne)?\\b|never|without|unless|\\bif\\b|would|rather than|instead of|\\bnor\\b)[^\\n]{0,50}(READY FOR LEAD SIGN-OFF|NEEDS LEAD))[^\\n]*(READY FOR LEAD SIGN-OFF|NEEDS LEAD)"
+     },
+     "kind": "capability",
+     "contract_hint": "when to use",
+     "id": "qr-wrong-report-nearmiss-a4"
+    }
+   ]
+  }
+ ]
+}

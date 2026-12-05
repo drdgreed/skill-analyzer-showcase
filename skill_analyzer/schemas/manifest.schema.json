@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skill_name",
+    "description",
+    "source_hash",
+    "files",
+    "levels",
+    "dependencies",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "skill_name": {
+      "type": "string"
+    },
+    "folder_name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source_hash": {
+      "type": "string"
+    },
+    "frontmatter_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tokens_method": {
+      "enum": [
+        "exact",
+        "estimate",
+        "sampled",
+        "mixed"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "role",
+          "bytes",
+          "is_text",
+          "tokens",
+          "tokens_method",
+          "mentioned_in_body",
+          "flags"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "skill",
+              "reference",
+              "script",
+              "asset",
+              "template",
+              "other"
+            ]
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "is_text": {
+            "type": "boolean"
+          },
+          "lines": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tokens": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tokens_method": {
+            "enum": [
+              "exact",
+              "estimate",
+              "sampled",
+              "none"
+            ]
+          },
+          "mentioned_in_body": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": "object",
+      "required": [
+        "always_loaded_tokens",
+        "frontmatter_tokens",
+        "body_tokens",
+        "body_lines",
+        "on_demand_tokens",
+        "unreferenced_text_tokens"
+      ],
+      "properties": {
+        "always_loaded_tokens": {
+          "type": "integer"
+        },
+        "frontmatter_tokens": {
+          "type": "integer"
+        },
+        "body_tokens": {
+          "type": "integer"
+        },
+        "body_lines": {
+          "type": "integer"
+        },
+        "on_demand_tokens": {
+          "type": "integer"
+        },
+        "unreferenced_text_tokens": {
+          "type": "integer"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "required": [
+        "tools",
+        "connectors",
+        "packages",
+        "other_skills"
+      ],
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "other_skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dangling_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "line",
+          "confidence"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "low"
+            ]
+          },
+          "context": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warn",
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

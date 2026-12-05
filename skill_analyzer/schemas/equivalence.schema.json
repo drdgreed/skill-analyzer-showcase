@@ -1,0 +1,90 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Equivalence verdict",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "skill_name",
+  "verdict",
+  "rule",
+  "runs",
+  "cases"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1"
+  },
+  "skill_name": {
+   "type": "string"
+  },
+  "verdict": {
+   "enum": [
+    "pass",
+    "fail",
+    "needs_human",
+    "inconclusive"
+   ]
+  },
+  "statement": {
+   "type": "string"
+  },
+  "runs": {
+   "type": "integer"
+  },
+  "cases": {
+   "type": "integer"
+  },
+  "rule": {
+   "type": "object"
+  },
+  "pass_rate": {
+   "type": "object"
+  },
+  "assertion_regressions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "unstable_assertions": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "trigger": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "judgment_review": {
+   "enum": [
+    "not_needed",
+    "pending",
+    "done"
+   ]
+  },
+  "provenance": {
+   "type": "object"
+  },
+  "improvement": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "invariant_failures": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "invariants_failing_in_original": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  }
+ }
+}
